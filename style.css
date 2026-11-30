@@ -32,8 +32,8 @@ body {
 }
 
 .logo-icon {
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -303,8 +303,8 @@ body {
     }
 
     .logo-icon {
-        width: 30px;
-        height: 30px;
+        width: 36px;
+        height: 36px;
     }
 
     .controls {
