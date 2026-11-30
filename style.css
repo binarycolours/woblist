@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -21,6 +20,20 @@ body {
 
 .header {
     margin-bottom: 55px;
+}
+
+/* Logo and website name */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
 }
 
 .logo {
@@ -222,7 +235,7 @@ body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     /* Expand only the results box */
-    width: min(950px, calc(100vw - 34px));
+    width: min(1050px, calc(100vw - 34px));
     position: relative;
     left: 50%;
     transform: translateX(-50%);
@@ -278,6 +291,11 @@ body {
 
     .logo {
         font-size: 33px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
     }
 
     .controls {
