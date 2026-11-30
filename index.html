@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woblist — Word Bomb Dictionary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+
+        <header class="header">
+            <div class="logo">woblist</div>
+            <p class="subtitle">WORD BOMB DICTIONARY</p>
+        </header>
+
+        <section class="search-section">
+            <label for="searchInput">Search for a letter sequence</label>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Enter letters..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <span class="search-icon">⌕</span>
+            </div>
+        </section>
+
+        <section class="results-section">
+
+            <div class="results-header">
+                <h2>Results</h2>
+                <span id="resultCount">Loading dictionary...</span>
+            </div>
+
+            <div class="controls">
+
+                <div class="control-group">
+                    <span class="control-label">SORT</span>
+
+                    <div class="button-group">
+                        <button
+                            id="longestFirst"
+                            class="control-button active"
+                            type="button"
+                        >
+                            Longest first
+                        </button>
+
+                        <button
+                            id="shortestFirst"
+                            class="control-button"
+                            type="button"
+                        >
+                            Shortest first
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-label">VIEW</span>
+
+                    <div class="button-group">
+                        <button
+                            id="listView"
+                            class="control-button active"
+                            type="button"
+                        >
+                            List
+                        </button>
+
+                        <button
+                            id="gridView"
+                            class="control-button"
+                            type="button"
+                        >
+                            3 columns
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="results" class="results-list">
+                <p class="message">Loading your dictionary...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
