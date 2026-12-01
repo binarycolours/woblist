@@ -118,7 +118,7 @@ function renderResults() {
     );
 
     resultsContainer.innerHTML = visibleMatches.map(word => {
-        const letterCount = word.replace(/[^a-z]/g, "").length;
+        const letterCount = word.length;
 
         return `
             <div class="result-item">
