@@ -34,7 +34,7 @@ async function loadDictionary() {
             dictionaryText
                 .split(/\r?\n/)
                 .map(word => word.trim().toLowerCase())
-                .filter(word => /^[a-z]+$/.test(word))
+                .filter(word => /^[a-z'-]+$/.test(word))
         )];
 
         renderResults();
@@ -74,9 +74,9 @@ function highlightWord(word, letters) {
 function renderResults() {
     const letters = searchInput.value.trim().toLowerCase();
 
-    if (letters.length > 0 && !/^[a-z]+$/.test(letters)) {
+    if (letters.length > 0 && !/^[a-z'-]+$/.test(letters)) {
         resultsContainer.innerHTML =
-            '<p class="message">Please enter letters only.</p>';
+            '<p class="message">Please enter letters, hyphens or apostrophes only.</p>';
 
         resultCount.textContent = "0 results";
         return;
@@ -117,18 +117,22 @@ function renderResults() {
         currentView === "grid"
     );
 
-    resultsContainer.innerHTML = visibleMatches.map(word => `
-        <div class="result-item">
-            <div>
-                <div class="word">${highlightWord(word, letters)}</div>
-                <div class="word-length">${word.length} letters</div>
-            </div>
+    resultsContainer.innerHTML = visibleMatches.map(word => {
+        const letterCount = word.replace(/[^a-z]/g, "").length;
 
-            <button class="copy-button" data-word="${word}">
-                Copy
-            </button>
-        </div>
-    `).join("");
+        return `
+            <div class="result-item">
+                <div>
+                    <div class="word">${highlightWord(word, letters)}</div>
+                    <div class="word-length">${letterCount} letters</div>
+                </div>
+
+                <button class="copy-button" data-word="${word}">
+                    Copy
+                </button>
+            </div>
+        `;
+    }).join("");
 
     if (matches.length > maxResultsToShow) {
         resultsContainer.innerHTML += `
