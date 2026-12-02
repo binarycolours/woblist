@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,18 +30,157 @@
         </header>
 
         <section class="search-section">
-            <label for="searchInput">Search for a letter sequence</label>
 
-            <div class="search-box">
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Enter letters..."
-                    autocomplete="off"
-                    spellcheck="false"
+            <label class="section-label">SEARCH MODE</label>
+
+            <div class="mode-selector">
+                <button
+                    type="button"
+                    class="control-button mode-button active"
+                    data-mode="sequence"
+                    aria-pressed="true"
                 >
-                <span class="search-icon">⌕</span>
+                    Letter sequence
+                </button>
+
+                <button
+                    type="button"
+                    class="control-button mode-button"
+                    data-mode="position"
+                    aria-pressed="false"
+                >
+                    Letter position
+                </button>
+
+                <button
+                    type="button"
+                    class="control-button mode-button"
+                    data-mode="two-part"
+                    aria-pressed="false"
+                >
+                    Two-part sequence
+                </button>
+
+                <button
+                    type="button"
+                    class="control-button mode-button"
+                    data-mode="frequency"
+                    aria-pressed="false"
+                >
+                    Frequency
+                </button>
             </div>
+
+            <!-- Letter sequence search -->
+            <div class="search-panel" id="panel-sequence">
+                <label for="searchInput">Search for a letter sequence</label>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Enter letters..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <span class="search-icon">⌕</span>
+                </div>
+            </div>
+
+            <!-- Letter position search -->
+            <div class="search-panel" id="panel-position" hidden>
+                <label for="positionInput">Find words by their starting or ending letters</label>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="positionInput"
+                        placeholder="Enter letters..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+
+                    <select id="positionType" aria-label="Matching position">
+                        <option value="starts">Starts with</option>
+                        <option value="ends">Ends with</option>
+                    </select>
+                </div>
+
+                <div class="optional-search">
+                    <label for="excludeInput">Exclude sequence <span>(optional)</span></label>
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="excludeInput"
+                            placeholder="e.g. ing"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                    </div>
+
+                    <p class="search-hint">
+                        Excludes any word containing this sequence.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Two-part sequence search -->
+            <div class="search-panel" id="panel-two-part" hidden>
+                <label>Find words containing two sequences in order</label>
+
+                <div class="two-part-inputs">
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="firstSequenceInput"
+                            placeholder="First sequence..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                    </div>
+
+                    <div class="sequence-connector">
+                        <span>THEN</span>
+                        <span class="connector-arrow">→</span>
+                    </div>
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="secondSequenceInput"
+                            placeholder="Second sequence..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                    </div>
+                </div>
+
+                <p class="search-hint">
+                    The first sequence must appear before the second, but they don't need to be adjacent.
+                </p>
+            </div>
+
+            <!-- Frequency search -->
+            <div class="search-panel" id="panel-frequency" hidden>
+                <label for="frequencyInput">Find words containing the most occurrences of a sequence</label>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="frequencyInput"
+                        placeholder="Enter a letter or sequence..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <span class="search-icon">⌕</span>
+                </div>
+
+                <p class="search-hint">
+                    Counts every occurrence, including overlapping sequences.
+                </p>
+            </div>
+
         </section>
 
         <section class="results-section">
